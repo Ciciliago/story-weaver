@@ -1,0 +1,36 @@
+{"text": "explore the cave entrance", "label": "EXPLORE"}
+{"text": "search the old tower for clues", "label": "EXPLORE"}
+{"text": "walk deeper into the forest", "label": "EXPLORE"}
+{"text": "inspect the glowing altar", "label": "EXPLORE"}
+{"text": "go check the abandoned house", "label": "EXPLORE"}
+{"text": "look around the village square", "label": "EXPLORE"}
+{"text": "talk to the guard calmly", "label": "NEGOTIATE"}
+{"text": "convince the merchant to lower the price", "label": "NEGOTIATE"}
+{"text": "speak with the village chief", "label": "NEGOTIATE"}
+{"text": "try to persuade the bandit leader", "label": "NEGOTIATE"}
+{"text": "negotiate with the wizard for help", "label": "NEGOTIATE"}
+{"text": "ask the priest for safe passage", "label": "NEGOTIATE"}
+{"text": "attack the goblin with my sword", "label": "ATTACK"}
+{"text": "fight the wolf", "label": "ATTACK"}
+{"text": "strike the skeleton first", "label": "ATTACK"}
+{"text": "charge at the enemy captain", "label": "ATTACK"}
+{"text": "battle the monster head on", "label": "ATTACK"}
+{"text": "hit the spider before it jumps", "label": "ATTACK"}
+{"text": "run away from the dragon", "label": "EXPLORE"}
+{"text": "retreat to the village gate", "label": "EXPLORE"}
+{"text": "escape through the back door", "label": "EXPLORE"}
+{"text": "leave before the trap closes", "label": "EXPLORE"}
+{"text": "back away slowly", "label": "EXPLORE"}
+{"text": "withdraw from the fight", "label": "EXPLORE"}
+{"text": "ask the innkeeper about the gem", "label": "NEGOTIATE"}
+{"text": "find out who owns the key", "label": "NEGOTIATE"}
+{"text": "inquire about the hidden passage", "label": "NEGOTIATE"}
+{"text": "question the prisoner for details", "label": "NEGOTIATE"}
+{"text": "learn more about the cursed sword", "label": "NEGOTIATE"}
+{"text": "ask for information about the ruins", "label": "NEGOTIATE"}
+{"text": "use the healing potion", "label": "EXPLORE"}
+{"text": "equip the iron shield", "label": "EXPLORE"}
+{"text": "pick up the torch", "label": "EXPLORE"}
+{"text": "open the locked chest with the key", "label": "EXPLORE"}
+{"text": "drink the antidote now", "label": "EXPLORE"}
+{"text": "take the rope and use it", "label": "EXPLORE"}

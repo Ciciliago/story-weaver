@@ -1,0 +1,11 @@
+{
+  "model_name": "distilbert-base-multilingual-cased",
+  "labels": [
+    "EXPLORE",
+    "NEGOTIATE",
+    "ATTACK"
+  ],
+  "best_eval_accuracy": 0.6666666666666666,
+  "train_examples": 30,
+  "eval_examples": 6
+}
