@@ -22,10 +22,9 @@ This repository is the **system integration version** that combines two algorith
   - slower than Algorithm B
 
 - `Algorithm B: FF7 Local Adventure`
-  - faster system interaction path
-  - currently uses a hybrid mode in the unified app:
-    - lightweight local story progression
-    - cloud-generated next-action options
+  - FF7-themed local narrative backend
+  - the unified app tries its original full pipeline first
+  - if full startup fails, it falls back to a lightweight local mode
 
 - `Offline Demo Backend`
   - fully local fallback demo mode
@@ -69,7 +68,7 @@ pip install -r repo_algo_a/requirements.txt
 pip install -r repo_algo_b/requirements.txt
 ```
 
-## API Setup For Algorithm A And Hybrid Algorithm B
+## API Setup For Algorithm A
 
 Copy the root environment template:
 
@@ -82,8 +81,8 @@ Then edit `.env` and fill in your real values:
 ```env
 STORYWEAVER_API_KEY=your_api_key_here
 STORYWEAVER_BASE_URL=https://api.example.com/v1
-STORYWEAVER_INTENT_MODEL=o4-mini
-STORYWEAVER_STORY_MODEL=o4-mini
+STORYWEAVER_INTENT_MODEL=gpt-4o-mini
+STORYWEAVER_STORY_MODEL=gpt-4o-mini
 STORYWEAVER_FAST_MODE=true
 STORYWEAVER_CONSISTENCY_CHECK_INTERVAL=3
 ```
@@ -91,7 +90,6 @@ STORYWEAVER_CONSISTENCY_CHECK_INTERVAL=3
 Notes:
 
 - `Algorithm A` needs valid API settings
-- the unified `Algorithm B` hybrid mode also uses the same root `.env` for better next-action generation
 - do **not** commit `.env`
 
 ## Run The Unified System
@@ -116,11 +114,11 @@ Then open the local URL shown in the terminal.
 For the class presentation:
 
 1. Use `Algorithm A` as the main showcase
-   - better story generation
-   - closer to the project requirement of dynamic narrative generation
-2. Use `Algorithm B` as the fast backup demo
-   - better responsiveness
-   - useful if Algorithm A becomes slow
+  - better story generation
+  - closer to the project requirement of dynamic narrative generation
+2. Use `Algorithm B` as the comparison / backup demo
+  - preserves the FF7-themed original pipeline
+  - useful to show a second implementation with different tradeoffs
 3. Keep `Offline Demo Backend` as the emergency fallback
 
 ## Project Notes

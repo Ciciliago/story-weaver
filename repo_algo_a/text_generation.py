@@ -93,67 +93,6 @@ class StoryGenerator:
             return self._clean_hint_text(match.group(1))
         return "move carefully"
 
-    def _extract_option_cues(self, latest_story):
-        text = self._clean_hint_text(latest_story)
-        lowered = text.lower()
-
-        location = "the path ahead"
-        for candidate in [
-            "gate", "village", "forge", "blacksmith", "forest", "woods", "ruins",
-            "archway", "passage", "hall", "altar", "wolf", "guard", "chief",
-            "inn", "temple", "clearing",
-        ]:
-            if candidate in lowered:
-                location = candidate
-                break
-
-        character = "the figure in front of you"
-        for candidate in [
-            "guard", "marwen", "chief", "elder", "blacksmith", "wolf", "cloaked figure",
-            "villager", "merchant", "sentinel",
-        ]:
-            if candidate in lowered:
-                character = candidate
-                break
-
-        clue = None
-        fragments = [frag.strip() for frag in re.split(r"[.!?]", text) if frag.strip()]
-        for frag in fragments:
-            lowered_frag = frag.lower()
-            if len(frag.split()) >= 5 and not any(bad in lowered_frag for bad in ["player", "narrator", "turn "]):
-                clue = frag[:90]
-                break
-        clue = clue or f"the disturbance around {location}"
-
-        danger = "the tension in the air"
-        for candidate in [
-            "wolf", "wolves", "guard", "spear", "claws", "reinforcements", "runes",
-            "shadows", "chanting", "beast", "archway", "mist", "glowing eyes",
-        ]:
-            if candidate in lowered:
-                danger = candidate
-                break
-
-        return {
-            "location": location,
-            "character": character,
-            "clue": clue.strip(" -,:;"),
-            "danger": danger,
-        }
-
-    def build_fallback_intent_options(self, latest_story):
-        cues = self._extract_option_cues(latest_story)
-        location = cues["location"]
-        character = cues["character"]
-        clue = cues["clue"]
-        danger = cues["danger"]
-
-        return {
-            "EXPLORE": f"Inspect {location} more closely and follow the clue behind \"{clue}\"",
-            "NEGOTIATE": f"Question {character} about \"{clue}\" before the situation changes",
-            "ATTACK": f"Act fast and strike before {danger} turns into a bigger threat",
-        }
-
     def _build_fallback_story(self, prompt):
         scene = self._extract_expected_scene(prompt)
         action = self._extract_player_action(prompt)
@@ -242,7 +181,7 @@ class StoryGenerator:
         """Generate one concrete option each for explore, negotiate, and attack."""
 
         if self._is_reasoning_model():
-            max_new_tokens = max(max_new_tokens, 900)
+            max_new_tokens = max(max_new_tokens, 500)
 
         system_prompt = (
             "You are an English text-adventure option generator. "
@@ -286,32 +225,7 @@ Output JSON."""
             cleaned_reply = cleaned_reply.strip("`")
             if cleaned_reply.lower().startswith("json"):
                 cleaned_reply = cleaned_reply[4:].strip()
-        try:
-            return self._normalize_generated_options(cleaned_reply)
-        except Exception:
-            retry_system_prompt = system_prompt + (
-                "\n8. Your response must not be empty."
-                "\n9. Prefer strict JSON with only the three required keys."
-            )
-            retry_reply = self.client.chat_completion(
-                model=self.model_name,
-                messages=[
-                    {"role": "system", "content": retry_system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                temperature=0.3,
-                max_tokens=max(max_new_tokens, 1000 if self._is_reasoning_model() else max_new_tokens),
-            ).strip()
-
-            if retry_reply.startswith("```"):
-                retry_reply = retry_reply.strip("`")
-                if retry_reply.lower().startswith("json"):
-                    retry_reply = retry_reply[4:].strip()
-
-            try:
-                return self._normalize_generated_options(retry_reply)
-            except Exception:
-                return self.build_fallback_intent_options(latest_story)
+        return self._normalize_generated_options(cleaned_reply)
 
     def _normalize_generated_options(self, raw_text):
         parsers = [

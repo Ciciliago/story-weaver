@@ -328,7 +328,6 @@ class AlgorithmBBackend(BaseBackend):
             "which can take several minutes."
         )
         self._model_cache_ready = self._check_model_cache_ready()
-        self._prefer_full_mode = os.getenv("STORYWEAVER_ALGO_B_FULL", "").strip().lower() in {"1", "true", "yes", "on"}
         self._roles = self._load_roles()
         self._plot_units = self._load_plot_units()
         self._lite_role = None
@@ -380,7 +379,7 @@ class AlgorithmBBackend(BaseBackend):
                 self._cloud_option_model = (
                     os.getenv("STORYWEAVER_STORY_MODEL")
                     or os.getenv("STORYWEAVER_INTENT_MODEL")
-                    or "o4-mini"
+                    or "gpt-4o-mini"
                 )
         except Exception:
             self._cloud_option_client = None
@@ -782,7 +781,8 @@ class AlgorithmBBackend(BaseBackend):
                 status=status,
                 game_over=game_over,
             )
-        options = list(getattr(self.engine, "action_options", []))
+        role_not_selected = self.engine is not None and not getattr(self.engine, "player_role", None)
+        options = [] if role_not_selected else list(getattr(self.engine, "action_options", []))
         summary = self._summary_text() if self.engine is not None else (
             f"Backend: {self.display_name}\n"
             f"Role: Not selected\n"
@@ -803,29 +803,43 @@ class AlgorithmBBackend(BaseBackend):
             metrics=metrics,
             role_choices=self.get_role_choices(),
             role_required=True,
-            status=status,
+            status=(
+                "Select a role from the dropdown and click 'Start With Role' before using the action buttons."
+                if role_not_selected and "Select a role" not in status
+                else status
+            ),
             game_over=game_over,
         )
 
     def start(self, role: Optional[str] = None) -> BackendSnapshot:
         if role is None:
-            return self._snapshot(
-                "Algorithm B backend is prepared. Select a role, then click 'Start With Role'. "
-                + self._startup_message
-            )
-        if not self._prefer_full_mode or not self._model_cache_ready:
+            try:
+                # Eager-load the full engine so the UI can display the real valid
+                # role list instead of the noisy CSV-derived fallback roles.
+                self._ensure_engine()
+                return self._snapshot(
+                    "Algorithm B backend is prepared. Select a role, then click 'Start With Role'. "
+                    "The role list below now comes from the original full-model engine."
+                )
+            except Exception:
+                return self._snapshot(
+                    "Algorithm B backend is prepared. Select a role, then click 'Start With Role'. "
+                    + self._startup_message
+                )
+        try:
+            self._ensure_engine()
+            if not self.engine.player_role:
+                if not self.engine.set_player_role(role):
+                    return self._snapshot("Selected role is invalid for Algorithm B.")
+                intro = self.engine.introduce_story()
+                return self._snapshot(f"Algorithm B started with role '{role}'. Intro generated: {intro[:80]}...")
+            return self._snapshot("Algorithm B backend is ready.")
+        except Exception as error:
             self._start_lite_mode(role)
             return self._snapshot(
-                "Algorithm B started in lightweight dataset mode for fast testing. "
-                "Set STORYWEAVER_ALGO_B_FULL=1 only when you want the slow full-model path."
+                "Algorithm B full-model startup failed, so the system fell back to lightweight mode. "
+                f"Reason: {error}"
             )
-        self._ensure_engine()
-        if not self.engine.player_role:
-            if not self.engine.set_player_role(role):
-                return self._snapshot("Selected role is invalid for Algorithm B.")
-            intro = self.engine.introduce_story()
-            return self._snapshot(f"Algorithm B started with role '{role}'. Intro generated: {intro[:80]}...")
-        return self._snapshot("Algorithm B backend is ready.")
 
     def _match_free_text_to_option(self, text: str) -> int:
         best_idx = 0

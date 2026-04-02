@@ -51,29 +51,29 @@ Best use:
 
 `Algorithm B` originated as an FF7-themed narrative system.
 
-In the final integrated system, we adapted it into a **hybrid fast-interaction mode**:
+In the final integrated system, we keep its **original full pipeline** as the default path in the unified app, while preserving a lightweight local fallback only when full startup fails:
 
-- lightweight local story progression based on processed plot units
-- cloud-generated next actions for more natural buttons
-- role selection
+- FF7-themed role selection
 - multi-turn interactive flow
+- original heavy local pipeline for comparison
+- lightweight fallback mode for safety
 
 Strengths:
 
-- faster than full heavy-model execution
-- easier to demo reliably
-- still provides interactive branching gameplay
+- preserves the teammate's original FF7-oriented system
+- useful for backend comparison
+- provides a second runnable narrative path in the unified app
 
 Weaknesses:
 
-- story progression is partially data-driven
-- not as coherent as the stronger generated version
-- more like a fast hybrid prototype than a fully generated narrative engine
+- slower and less stable than Algorithm A in live use
+- narrative quality is inconsistent across runs
+- free-text actions are less reliable than Algorithm A
 
 Best use:
 
-- backup demo
-- report discussion for responsiveness vs. quality tradeoff
+- comparison / backup demo
+- report discussion for tradeoffs between different backend designs
 
 ### Version 3: Offline Demo Backend
 
@@ -126,10 +126,10 @@ The user-facing workflow is:
 
 ### Algorithm B
 
-- responsiveness-focused
-- faster hybrid interaction
+- FF7 pipeline-focused
+- useful for backend comparison
 - weaker narrative consistency than Algorithm A
-- better for stable live demo interaction
+- better as a secondary demo than the main showcase
 
 ## 6. Suggested Presentation Positioning
 
@@ -144,7 +144,7 @@ To present the system clearly:
 Suggested wording:
 
 > We implemented a unified StoryWeaver system that integrates two algorithmic versions.  
-> Algorithm A focuses more on story generation quality and dynamic narrative continuity, while Algorithm B focuses more on interactive responsiveness through a hybrid design.  
+> Algorithm A focuses more on story generation quality and dynamic narrative continuity, while Algorithm B preserves an FF7-oriented original pipeline for comparison and backup demonstration.  
 > This allowed us to compare different practical tradeoffs in real-time NLP game systems.
 
 ## 7. Honest Limitations
@@ -153,7 +153,7 @@ These limitations should be stated clearly in the report and presentation.
 
 - narrative consistency is not perfect across all turns
 - Algorithm A is slower and depends on cloud APIs
-- Algorithm B is faster but less coherent because it uses a hybrid mechanism
+- Algorithm B remains less coherent and less reliable than Algorithm A during live interaction
 - some fallback turns may still feel template-based
 
 This is not a weakness in presentation if explained honestly. It shows you understand the tradeoffs and engineering constraints.
@@ -182,5 +182,5 @@ Use this order during the presentation:
 1. briefly introduce the project goal
 2. explain the unified system architecture
 3. show Algorithm A as the main narrative demo
-4. show Algorithm B as the fast hybrid demo
+4. show Algorithm B as the comparison / backup demo
 5. conclude with strengths, limitations, and future improvements

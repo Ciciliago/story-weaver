@@ -94,14 +94,27 @@ class StoryWeaverGame:
         return INTENT_MENU[intent]["name"]
 
     def _build_fallback_options(self, latest_narration):
-        try:
-            return self.story_generator.build_fallback_intent_options(latest_narration)
-        except Exception:
+        latest_text = latest_narration.lower()
+
+        if "guard" in latest_text:
             return {
-                "EXPLORE": "Survey the surroundings for fresh clues and a way forward",
-                "NEGOTIATE": "Speak with the relevant character in front of you and gather useful information",
-                "ATTACK": "Strike first against the current threat and seize the initiative",
+                "EXPLORE": "Study the gate behind the guard and the surrounding area for a way into the village",
+                "NEGOTIATE": "Ask the guard about the magic gem or the state of the village",
+                "ATTACK": "Strike first while the guard is distracted and force your way into the village",
             }
+
+        if "wolf" in latest_text:
+            return {
+                "EXPLORE": "Circle the wolf's territory and look for safer ground to move through",
+                "NEGOTIATE": "Slow down and make calming sounds to see whether it will back off",
+                "ATTACK": "Attack the wolf the moment it leaves an opening",
+            }
+
+        return {
+            "EXPLORE": "Survey the surroundings for fresh clues and a way forward",
+            "NEGOTIATE": "Speak with the relevant character in front of you and gather useful information",
+            "ATTACK": "Strike first against the current threat and seize the initiative",
+        }
 
     def build_options_for_story(self, latest_narration, history_text=None, state_summary=None, allow_fallback=True):
         history_text = history_text or self.game_state.get_recent_history(num_turns=self.get_history_turn_count())
